@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTUREX CITY</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #080d0b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  background: #111b16;
+  border-bottom: 2px solid #c9a43b;
+  text-align: center;
+}
+h1 {
+  color: #e5c45b;
+  margin: 0;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+.panel {
+  background: #142019;
+  border: 1px solid #52613b;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.balance {
+  color: #e8ca62;
+  font-size: 27px;
+  font-weight: bold;
+}
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.stats div {
+  flex: 1;
+  min-width: 100px;
+  background: #202d23;
+  padding: 12px;
+  border-radius: 10px;
+}
+h2 {
+  color: #e5c45b;
+  font-size: 19px;
+}
+button {
+  background: #c9a43b;
+  color: #10140e;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button:disabled {
+  background: #555;
+  color: #aaa;
+}
+.plots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.plot {
+  background: #202d23;
+  border: 1px solid #52613b;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.building {
+  font-size: 35px;
+}
+small {
+  color: #bbb;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>FUTUREX CITY</h1>
+  <p>Construye tu imperio. Desarrolla tu ciudad.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>MI CIUDAD</h2>
+    <div class="balance">
+      <span id="coins">1000</span> FUTX
+    </div>
+    <p>Saldo virtual de demostración</p>
+    <div class="stats">
+      <div>Nivel<br><strong id="level">1</strong></div>
+      <div>Experiencia<br><strong id="xp">0</strong> XP</div>
+      <div>Edificios<br><strong id="count">0</strong></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>TERRENOS DISPONIBLES</h2>
+    <div class="plots" id="plots"></div>
+  </section>
+
+  <section class="panel">
+    <h2>MISIONES</h2>
+    <p>🎁 Visitar tu ciudad: +50 FUTX</p>
+    <button id="visit">Reclamar recompensa</button>
+    <p>🏗️ Construir tu primer edificio: +100 FUTX</p>
+    <p id="mission">Estado: pendiente</p>
+  </section>
+
+  <section class="panel">
+    <h2>PRÓXIMAMENTE</h2>
+    <p>🏙️ Nuevos edificios y comercios</p>
+    <p>🏆 Clasificación de jugadores</p>
+    <p>🤝 Sistema de amigos</p>
+    <p>🌎 Expansión de FUTUREX CITY</p>
+  </section>
+</main>
+
+<script>
+let coins = Number(localStorage.getItem("fx_coins") || 1000);
+let xp = Number(localStorage.getItem("fx_xp") || 0);
+let buildings = JSON.parse(
+  localStorage.getItem("fx_buildings") ||
+  "[false,false,false,false]"
+);
+let visited = localStorage.getItem("fx_visited") === "true";
+let firstReward = localStorage.getItem("fx_first") === "true";
+
+const names = ["Casa", "Tienda", "Fábrica", "Torre"];
+const icons = ["🏠", "🏪", "🏭", "🏢"];
+const prices = [100, 200, 300, 400];
+
+function save() {
+  localStorage.setItem("fx_coins", coins);
+  localStorage.setItem("fx_xp", xp);
+  localStorage.setItem("fx_buildings", JSON.stringify(buildings));
+  localStorage.setItem("fx_visited", visited);
+  localStorage.setItem("fx_first", firstReward);
+}
+
+function render() {
+  document.getElementById("coins").textContent = coins;
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("level").textContent =
+    1 + Math.floor(xp / 200);
+  document.getElementById("count").textContent =
+    buildings.filter(Boolean).length;
+
+  document.getElementById("mission").textContent =
+    firstReward ? "¡Misión completada!" : "Estado: pendiente";
+
+  document.getElementById("visit").disabled = visited;
+  document.getElementById("visit").textContent =
+    visited ? "Recompensa reclamada" : "Reclamar recompensa";
+
+  document.getElementById("plots").innerHTML =
+    names.map((name, i) => `
+      <div class="plot">
+        <div class="building">
+          ${buildings[i] ? icons[i] : "🌱"}
+        </div>
+        <strong>
+          ${buildings[i] ? name : "Terreno disponible"}
+        </strong>
+        <p><small>
+          ${buildings[i] ? "Construido" : prices[i] + " FUTX"}
+        </small></p>
+        <button onclick="build(${i})"
+          ${buildings[i] || coins < prices[i] ? "disabled" : ""}>
+          ${buildings[i] ? "Construido" : "Construir"}
+        </button>
+      </div>
+    `).join("");
+}
+
+function build(i) {
+  if (buildings[i] || coins < prices[i]) return;
+
+  coins -= prices[i];
+  buildings[i] = true;
+  xp += 100;
+
+  if (!firstReward) {
+    coins += 100;
+    firstReward = true;
+  }
+
+  save();
+  render();
+}
+
+document.getElementById("visit").onclick = function() {
+  if (visited) return;
+
+  coins += 50;
+  visited = true;
+  save();
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
