@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTUREX CITY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d12;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(120deg,#101c20,#26351e);border-bottom:2px solid #c9a43b}
+h1{color:#e6c45b;margin:0;font-size:29px;letter-spacing:2px}
+header p{color:#b9c3bc;margin:8px 0 0}
+main{max-width:650px;margin:auto;padding:16px}
+.panel{background:#121b20;border:1px solid #34443c;border-radius:14px;padding:17px;margin:14px 0}
+.balance{color:#e7c65d;font-size:27px;font-weight:bold}
+.small{color:#aab8b0;font-size:13px}
+h2{font-size:18px;color:#e5c45c;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.plot{background:#1c2b27;border:1px solid #43594b;border-radius:12px;padding:13px;text-align:center;min-height:112px}
+.plot strong{display:block;margin:7px 0}
+button{background:#d5b34c;border:0;border-radius:9px;padding:10px;color:#17170d;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.wide{width:100%;margin-top:8px}
+.mission{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #34443c;padding:12px 0}
+#message{color:#9fe4a7;min-height:22px;text-align:center}
+footer{text-align:center;color:#7d8b83;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>FUTUREX CITY</h1>
+<p>Construye tu futuro. Domina la ciudad.</p>
+</header>
+<main>
+<section class="panel">
+<div class="small">TU CAPITAL VIRTUAL</div>
+<div class="balance"><span id="balance">1000</span> FUTX</div>
+<div class="small">Nivel <span id="level">1</span> · Experiencia <span id="xp">0</span>/100 XP</div>
+</section>
+
+<section class="panel">
+<h2>🏙️ Tu ciudad</h2>
+<p class="small">Compra terrenos y construye tu imperio futurista.</p>
+<div class="grid" id="plots">
+<div class="plot">🌱<strong>Terreno libre</strong><button onclick="build(0)">Construir · 200</button></div>
+<div class="plot">🌱<strong>Terreno libre</strong><button onclick="build(1)">Construir · 300</button></div>
+<div class="plot">🌱<strong>Terreno libre</strong><button onclick="build(2)">Construir · 400</button></div>
+<div class="plot">🌱<strong>Terreno libre</strong><button onclick="build(3)">Construir · 500</button></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎯 Misiones</h2>
+<div class="mission"><span>Construye tu primer edificio</span><button id="mission1" onclick="mission()">Reclamar 100</button></div>
+<div class="mission"><span>Visita tu ciudad</span><button id="mission2" onclick="visit()">Reclamar 50</button></div>
+</section>
+
+<section class="panel">
+<h2>🏆 Clasificación</h2>
+<p>1. FUTUREX · <span id="score">1000</span> FUTX</p>
+<p class="small">Clasificación de demostración.</p>
+</section>
+<p id="message"></p>
+<button class="wide" onclick="resetGame()">Reiniciar demostración</button>
+</main>
+<footer>FUTUREX CITY · Versión DEMO · Sin dinero real ni transferencias</footer>
+<script>
+let balance=1000,xp=0,level=1;
+let buildings=[false,false,false,false],claimed1=false,claimed2=false;
+function update(){
+document.getElementById('balance').textContent=balance;
+document.getElementById('xp').textContent=xp;
+document.getElementById('level').textContent=level;
+document.getElementById('score').textContent=balance;
+}
+function gainXP(n){
+xp+=n;
+if(xp>=100){xp-=100;level++;message('¡Subiste al nivel '+level+'!');}
+}
+function build(i){
+let costs=[200,300,400,500];
+if(buildings[i])return;
+if(balance<costs[i]){message('No tienes FUTX suficientes.');return;}
+balance-=costs[i];buildings[i]=true;
+document.getElementById('plots').children[i].innerHTML='🏢<strong>Edificio FUTUREX</strong><span class="small">Construido</span>';
+gainXP(30);update();message('¡Construcción completada!');
+}
+function mission(){
+if(claimed1||!buildings.some(Boolean))return;
+claimed1=true;balance+=100;gainXP(20);
+document.getElementById('mission1').disabled=true;
+update();message('¡Misión completada! +100 FUTX');
+}
+function visit(){
+if(claimed2)return;
+claimed2=true;balance+=50;gainXP(10);
+document.getElementById('mission2').disabled=true;
+update();message('¡Recompensa recibida! +50 FUTX');
+}
+function message(t){document.getElementById('message').textContent=t;}
+function resetGame(){
+if(!confirm('¿Reiniciar toda la demostración?'))return;
+location.reload();
+}
+update();
+</script>
+</body>
+</html>
