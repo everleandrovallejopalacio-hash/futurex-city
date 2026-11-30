@@ -2,221 +2,123 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FUTUREX CITY</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #080d0b;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 22px;
-  background: #111b16;
-  border-bottom: 2px solid #c9a43b;
-  text-align: center;
-}
-h1 {
-  color: #e5c45b;
-  margin: 0;
-}
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
-}
-.panel {
-  background: #142019;
-  border: 1px solid #52613b;
-  border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
-}
-.balance {
-  color: #e8ca62;
-  font-size: 27px;
-  font-weight: bold;
-}
-.stats {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.stats div {
-  flex: 1;
-  min-width: 100px;
-  background: #202d23;
-  padding: 12px;
-  border-radius: 10px;
-}
-h2 {
-  color: #e5c45b;
-  font-size: 19px;
-}
-button {
-  background: #c9a43b;
-  color: #10140e;
-  border: 0;
-  border-radius: 9px;
-  padding: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
-}
-button:disabled {
-  background: #555;
-  color: #aaa;
-}
-.plots {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.plot {
-  background: #202d23;
-  border: 1px solid #52613b;
-  border-radius: 12px;
-  padding: 14px;
-  text-align: center;
-}
-.building {
-  font-size: 35px;
-}
-small {
-  color: #bbb;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:white;font-family:Arial;text-align:center}
+header{padding:18px;background:#101a14;border-bottom:2px solid #d5a82e}
+h1{color:#e5bd48;margin:5px}
+.gold{color:#e5bd48}
+.stats{display:flex;justify-content:space-around;gap:8px;padding:12px;flex-wrap:wrap}
+.stat{background:#17251b;border:1px solid #b18a28;border-radius:10px;padding:12px}
+button{background:#d4a72e;color:#111;border:0;border-radius:9px;padding:11px;margin:4px;font-weight:bold}
+button:active{transform:scale(.96)}
+#city{position:relative;margin:15px auto;width:min(94vw,440px);height:390px;background:#243e2d;border:3px solid #b18a28;border-radius:15px;overflow:hidden}
+.ground{position:absolute;inset:0;background:
+linear-gradient(90deg,transparent 43%,#555 43%,#555 57%,transparent 57%),
+linear-gradient(0deg,transparent 43%,#555 43%,#555 57%,transparent 57%),
+repeating-linear-gradient(0deg,#285b37 0 48px,#347244 49px 50px)}
+.roadline{position:absolute;background:repeating-linear-gradient(90deg,#f4d66c 0 18px,transparent 18px 34px);height:3px;width:100%;top:49%}
+.car{position:absolute;top:46%;left:-50px;font-size:27px;animation:drive 9s linear infinite;z-index:5}
+.car.two{top:53%;animation:drive 12s linear infinite;animation-delay:-5s}
+.walker{position:absolute;top:25%;left:-30px;font-size:22px;animation:walk 18s linear infinite}
+@keyframes drive{to{left:110%}}
+@keyframes walk{to{left:110%}}
+#tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);padding:4px}
+.tile{display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer;border:1px solid #ffffff12}
+.tile:active{background:#ffffff33}
+#message{color:#e5bd48;min-height:25px;padding:8px}
+.controls{padding:8px}
+.small{font-size:12px;color:#bbb}
 </style>
 </head>
-
 <body>
 <header>
-  <h1>FUTUREX CITY</h1>
-  <p>Construye tu imperio. Desarrolla tu ciudad.</p>
+<h1> FUTUREX CITY </h1>
+<div class="gold">CONSTRUYE EL FUTURO</div>
 </header>
-
-<main>
-  <section class="panel">
-    <h2>MI CIUDAD</h2>
-    <div class="balance">
-      <span id="coins">1000</span> FUTX
-    </div>
-    <p>Saldo virtual de demostración</p>
-    <div class="stats">
-      <div>Nivel<br><strong id="level">1</strong></div>
-      <div>Experiencia<br><strong id="xp">0</strong> XP</div>
-      <div>Edificios<br><strong id="count">0</strong></div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>TERRENOS DISPONIBLES</h2>
-    <div class="plots" id="plots"></div>
-  </section>
-
-  <section class="panel">
-    <h2>MISIONES</h2>
-    <p>🎁 Visitar tu ciudad: +50 FUTX</p>
-    <button id="visit">Reclamar recompensa</button>
-    <p>🏗️ Construir tu primer edificio: +100 FUTX</p>
-    <p id="mission">Estado: pendiente</p>
-  </section>
-
-  <section class="panel">
-    <h2>PRÓXIMAMENTE</h2>
-    <p>🏙️ Nuevos edificios y comercios</p>
-    <p>🏆 Clasificación de jugadores</p>
-    <p>🤝 Sistema de amigos</p>
-    <p>🌎 Expansión de FUTUREX CITY</p>
-  </section>
-</main>
-
+<div class="stats">
+<div class="stat">💰 FUTX<br><b id="coins">1000</b></div>
+<div class="stat">⭐ NIVEL<br><b id="level">1</b></div>
+<div class="stat">🏙️ EDIFICIOS<br><b id="count">0</b></div>
+</div>
+<div class="controls">
+<button onclick="choose('🏠',100,2,'Casa')">🏠 Casa 100</button>
+<button onclick="choose('🏪',200,5,'Tienda')">🏪 Tienda 200</button>
+<button onclick="choose('🏭',350,10,'Fábrica')">🏭 Fábrica 350</button>
+<button onclick="choose('🏢',500,15,'Torre')">🏢 Torre 500</button>
+<button onclick="choose('🌳',150,1,'Parque')">🌳 Parque 150</button>
+</div>
+<div id="message">Selecciona un edificio y toca un terreno vacío.</div>
+<div id="city">
+<div class="ground"></div>
+<div class="roadline"></div>
+<div class="car">🚙</div>
+<div class="car two">🚕</div>
+<div class="walker">🚶</div>
+<div id="tiles"></div>
+</div>
+<div class="controls">
+<button onclick="collect()">💰 RECOGER PRODUCCIÓN</button>
+<button onclick="visit()">🎁 VISITAR CIUDAD</button>
+</div>
+<p class="small">FUTUREX CITY 2.0 · Versión de prueba · FUTX virtuales</p>
 <script>
-let coins = Number(localStorage.getItem("fx_coins") || 1000);
-let xp = Number(localStorage.getItem("fx_xp") || 0);
-let buildings = JSON.parse(
-  localStorage.getItem("fx_buildings") ||
-  "[false,false,false,false]"
-);
-let visited = localStorage.getItem("fx_visited") === "true";
-let firstReward = localStorage.getItem("fx_first") === "true";
-
-const names = ["Casa", "Tienda", "Fábrica", "Torre"];
-const icons = ["🏠", "🏪", "🏭", "🏢"];
-const prices = [100, 200, 300, 400];
-
-function save() {
-  localStorage.setItem("fx_coins", coins);
-  localStorage.setItem("fx_xp", xp);
-  localStorage.setItem("fx_buildings", JSON.stringify(buildings));
-  localStorage.setItem("fx_visited", visited);
-  localStorage.setItem("fx_first", firstReward);
-}
-
-function render() {
-  document.getElementById("coins").textContent = coins;
-  document.getElementById("xp").textContent = xp;
-  document.getElementById("level").textContent =
-    1 + Math.floor(xp / 200);
-  document.getElementById("count").textContent =
-    buildings.filter(Boolean).length;
-
-  document.getElementById("mission").textContent =
-    firstReward ? "¡Misión completada!" : "Estado: pendiente";
-
-  document.getElementById("visit").disabled = visited;
-  document.getElementById("visit").textContent =
-    visited ? "Recompensa reclamada" : "Reclamar recompensa";
-
-  document.getElementById("plots").innerHTML =
-    names.map((name, i) => `
-      <div class="plot">
-        <div class="building">
-          ${buildings[i] ? icons[i] : "🌱"}
-        </div>
-        <strong>
-          ${buildings[i] ? name : "Terreno disponible"}
-        </strong>
-        <p><small>
-          ${buildings[i] ? "Construido" : prices[i] + " FUTX"}
-        </small></p>
-        <button onclick="build(${i})"
-          ${buildings[i] || coins < prices[i] ? "disabled" : ""}>
-          ${buildings[i] ? "Construido" : "Construir"}
-        </button>
-      </div>
-    `).join("");
-}
-
-function build(i) {
-  if (buildings[i] || coins < prices[i]) return;
-
-  coins -= prices[i];
-  buildings[i] = true;
-  xp += 100;
-
-  if (!firstReward) {
-    coins += 100;
-    firstReward = true;
-  }
-
-  save();
-  render();
-}
-
-document.getElementById("visit").onclick = function() {
-  if (visited) return;
-
-  coins += 50;
-  visited = true;
-  save();
-  render();
+let data=JSON.parse(localStorage.getItem('fxcity_v2')||'null')||{
+coins:1000,xp:0,buildings:[],last:Date.now()
 };
-
-render();
+let selected=null;
+const tiles=document.getElementById('tiles');
+function save(){localStorage.setItem('fxcity_v2',JSON.stringify(data));update()}
+function update(){
+document.getElementById('coins').textContent=Math.floor(data.coins);
+document.getElementById('level').textContent=1+Math.floor(data.xp/500);
+document.getElementById('count').textContent=data.buildings.length;
+}
+function draw(){
+tiles.innerHTML='';
+for(let i=0;i<25;i++){
+let b=data.buildings.find(x=>x.id===i);
+let t=document.createElement('div');
+t.className='tile';
+t.textContent=b?b.icon:'＋';
+t.onclick=()=>build(i);
+tiles.appendChild(t);
+}
+}
+function choose(icon,price,rate,name){
+selected={icon,price,rate,name};
+document.getElementById('message').textContent='Elegiste '+name+'. Toca un terreno vacío.';
+}
+function build(id){
+if(!selected){document.getElementById('message').textContent='Primero selecciona un edificio.';return}
+if(data.buildings.some(x=>x.id===id)){document.getElementById('message').textContent='Ese terreno ya está ocupado.';return}
+if(data.coins<selected.price){document.getElementById('message').textContent='No tienes suficientes FUTX.';return}
+data.coins-=selected.price;
+data.xp+=100;
+data.buildings.push({id,...selected});
+document.getElementById('message').textContent='¡'+selected.name+' construido!';
+selected=null;
+draw();save();
+}
+function collect(){
+let now=Date.now();
+let minutes=Math.floor((now-data.last)/60000);
+if(minutes<1){document.getElementById('message').textContent='La producción se acumula cada minuto.';return}
+let rate=data.buildings.reduce((s,b)=>s+b.rate,0);
+let earned=minutes*rate;
+data.coins+=earned;
+data.last+=minutes*60000;
+document.getElementById('message').textContent='¡Recogiste '+earned+' FUTX virtuales!';
+save();
+}
+function visit(){
+data.coins+=10;
+document.getElementById('message').textContent='¡Gracias por visitar FUTUREX CITY! +10 FUTX virtuales.';
+save();
+}
+draw();update();
 </script>
 </body>
 </html>
