@@ -1,132 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FUTUREX CITY</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07111f">
+<title>FUTUREX CITY | Open World</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d0b;color:white;font-family:Arial;text-align:center}
-header{padding:18px;background:#101a14;border-bottom:2px solid #d5a82e}
-h1{color:#e5bd48;margin:5px}
-.gold{color:#e5bd48}
-.stats{display:flex;justify-content:space-around;gap:8px;padding:12px;flex-wrap:wrap}
-.stat{background:#17251b;border:1px solid #b18a28;border-radius:10px;padding:12px}
-button{background:#d4a72e;color:#111;border:0;border-radius:9px;padding:11px;margin:4px;font-weight:bold}
-button:active{transform:scale(.96)}
-#city{position:relative;margin:15px auto;width:min(94vw,440px);height:390px;background:#243e2d;border:3px solid #b18a28;border-radius:15px;overflow:hidden}
-.ground{position:absolute;inset:0;background:
-linear-gradient(90deg,transparent 43%,#555 43%,#555 57%,transparent 57%),
-linear-gradient(0deg,transparent 43%,#555 43%,#555 57%,transparent 57%),
-repeating-linear-gradient(0deg,#285b37 0 48px,#347244 49px 50px)}
-.roadline{position:absolute;background:repeating-linear-gradient(90deg,#f4d66c 0 18px,transparent 18px 34px);height:3px;width:100%;top:49%}
-.car{position:absolute;top:46%;left:-50px;font-size:27px;animation:drive 9s linear infinite;z-index:5}
-.car.two{top:53%;animation:drive 12s linear infinite;animation-delay:-5s}
-.walker{position:absolute;top:25%;left:-30px;font-size:22px;animation:walk 18s linear infinite}
-@keyframes drive{to{left:110%}}
-@keyframes walk{to{left:110%}}
-#tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);padding:4px}
-.tile{display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer;border:1px solid #ffffff12}
-.tile:active{background:#ffffff33}
-#message{color:#e5bd48;min-height:25px;padding:8px}
-.controls{padding:8px}
-.small{font-size:12px;color:#bbb}
-</style>
-</head>
-<body>
-<header>
-<h1> FUTUREX CITY </h1>
-<div class="gold">CONSTRUYE EL FUTURO</div>
-</header>
-<div class="stats">
-<div class="stat">💰 FUTX<br><b id="coins">1000</b></div>
-<div class="stat">⭐ NIVEL<br><b id="level">1</b></div>
-<div class="stat">🏙️ EDIFICIOS<br><b id="count">0</b></div>
-</div>
-<div class="controls">
-<button onclick="choose('🏠',100,2,'Casa')">🏠 Casa 100</button>
-<button onclick="choose('🏪',200,5,'Tienda')">🏪 Tienda 200</button>
-<button onclick="choose('🏭',350,10,'Fábrica')">🏭 Fábrica 350</button>
-<button onclick="choose('🏢',500,15,'Torre')">🏢 Torre 500</button>
-<button onclick="choose('🌳',150,1,'Parque')">🌳 Parque 150</button>
-</div>
-<div id="message">Selecciona un edificio y toca un terreno vacío.</div>
-<div id="city">
-<div class="ground"></div>
-<div class="roadline"></div>
-<div class="car">🚙</div>
-<div class="car two">🚕</div>
-<div class="walker">🚶</div>
-<div id="tiles"></div>
-</div>
-<div class="controls">
-<button onclick="collect()">💰 RECOGER PRODUCCIÓN</button>
-<button onclick="visit()">🎁 VISITAR CIUDAD</button>
-</div>
-<p class="small">FUTUREX CITY 2.0 · Versión de prueba · FUTX virtuales</p>
+:root{--cyan:#55eaff;--panel:rgba(5,17,31,.88);--line:rgba(85,234,255,.55)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#effcff;font-family:Inter,Arial,sans-serif;touch-action:none}canvas{display:block}button{font:inherit;color:inherit;cursor:pointer}#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#07111f;color:var(--cyan);letter-spacing:3px;font-weight:900}#topbar{position:fixed;z-index:5;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 28px #0008,0 0 18px #00cfff1c;backdrop-filter:blur(12px);border-radius:13px;padding:10px 13px}.brand{font-weight:1000;letter-spacing:2px;color:var(--cyan);font-size:18px;text-shadow:0 0 12px #00dfff}.sub{font-size:9px;letter-spacing:2px;color:#8caec1;margin-top:3px}.stats{font-size:11px;text-align:right;line-height:1.7}.stats b{color:#6df0ff}.tag{font-size:9px;color:#90b9ca;letter-spacing:1px}#missionBox{position:fixed;z-index:5;top:90px;left:12px;max-width:220px;font-size:11px;line-height:1.45}#missionBox b{color:var(--cyan);display:block;margin-bottom:3px}#toast{position:fixed;z-index:10;top:18%;left:50%;transform:translateX(-50%);padding:10px 15px;border:1px solid var(--line);border-radius:10px;background:#061827ed;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#bottom{position:fixed;z-index:6;left:0;right:0;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;pointer-events:none}.pad{display:grid;grid-template-columns:49px 49px 49px;grid-template-rows:49px 49px 49px;gap:4px;pointer-events:auto}.ctl,.act{border:1px solid #53eaff88;background:#061b2cdd;border-radius:13px;box-shadow:0 4px 15px #0008,0 0 13px #00cfff22;touch-action:none;font-weight:800}.ctl{font-size:20px}.ctl:active,.act:active,.selected{background:#08718acc}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.actions{display:flex;gap:7px;flex-direction:column;pointer-events:auto}.act{min-width:70px;height:47px;padding:0 9px;font-size:10px;letter-spacing:.4px}.act.primary{border-color:#5af1ff;background:#07516adf}.hint{position:fixed;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);font-size:9px;color:#9ab6c6;white-space:nowrap;pointer-events:none}#map{position:fixed;z-index:5;right:12px;top:86px;width:104px;height:104px;border-radius:50%;border:1px solid #51eaff88;background:#071827d9;box-shadow:0 0 18px #00cfff22}#map canvas{width:100%;height:100%;border-radius:50%}#menu{position:fixed;z-index:8;inset:0;background:#020914bb;display:none;place-items:center;padding:20px}#menu .card{width:min(340px,92vw);background:#081b2c;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 60px #000b}#menu h2{margin:0 0 8px;color:var(--cyan);font-size:20px}#menu p{font-size:12px;color:#b7d2df;line-height:1.5}#menu button{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #3bdcf0;background:#0a3449;font-weight:800}#menu button.secondary{background:#102235;border-color:#365268}
+@media(min-width:800px){.pad{transform:scale(1.1);transform-origin:bottom left}.actions{flex-direction:row}.act{height:48px;min-width:82px}#missionBox{max-width:260px}}
+</style></head><body>
+<div id="loading">FUTUREX CITY · INICIANDO MOTOR 3D</div>
+<div id="topbar"><div class="panel"><div class="brand">FUTUREX CITY</div><div class="sub">NEON DISTRICT · OPEN WORLD</div></div><div class="panel stats"><div>LVL <b id="level">01</b>　 <b id="credits">1,250 FC</b></div><div class="tag" id="mode">A PIE · EXPLORACIÓN</div></div></div>
+<div id="missionBox" class="panel"><b id="missionTitle">OBJETIVO · PRIMER CONTACTO</b><span id="missionText">Llega al portal de energía para activar tu primera misión.</span></div>
+<div id="map"><canvas id="mapCanvas" width="208" height="208"></canvas></div><div id="toast"></div>
+<div id="bottom"><div class="pad"><button class="ctl up" data-key="forward">▲</button><button class="ctl left" data-key="left">◀</button><button class="ctl down" data-key="back">▼</button><button class="ctl right" data-key="right">▶</button></div><div class="actions"><button class="act" id="jump">SALTAR</button><button class="act" id="enter">VEHÍCULO</button><button class="act primary" id="use">ACCIÓN</button><button class="act" id="menuBtn">MENÚ</button></div></div>
+<div class="hint">Móvil: usa controles y arrastra para girar cámara · PC: WASD + ratón</div>
+<div id="menu"><div class="card"><h2>FUTUREX CITY</h2><p>Prototipo de mundo abierto. Tu progreso de esta demostración se guarda localmente en este dispositivo.</p><p><b>Controles:</b> caminar, girar cámara, saltar, entrar/salir del vehículo e interactuar con puntos de la ciudad.</p><button id="resume">VOLVER AL JUEGO</button><button class="secondary" id="reset">REINICIAR DEMOSTRACIÓN</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-let data=JSON.parse(localStorage.getItem('fxcity_v2')||'null')||{
-coins:1000,xp:0,buildings:[],last:Date.now()
-};
-let selected=null;
-const tiles=document.getElementById('tiles');
-function save(){localStorage.setItem('fxcity_v2',JSON.stringify(data));update()}
-function update(){
-document.getElementById('coins').textContent=Math.floor(data.coins);
-document.getElementById('level').textContent=1+Math.floor(data.xp/500);
-document.getElementById('count').textContent=data.buildings.length;
-}
-function draw(){
-tiles.innerHTML='';
-for(let i=0;i<25;i++){
-let b=data.buildings.find(x=>x.id===i);
-let t=document.createElement('div');
-t.className='tile';
-t.textContent=b?b.icon:'＋';
-t.onclick=()=>build(i);
-tiles.appendChild(t);
-}
-}
-function choose(icon,price,rate,name){
-selected={icon,price,rate,name};
-document.getElementById('message').textContent='Elegiste '+name+'. Toca un terreno vacío.';
-}
-function build(id){
-if(!selected){document.getElementById('message').textContent='Primero selecciona un edificio.';return}
-if(data.buildings.some(x=>x.id===id)){document.getElementById('message').textContent='Ese terreno ya está ocupado.';return}
-if(data.coins<selected.price){document.getElementById('message').textContent='No tienes suficientes FUTX.';return}
-data.coins-=selected.price;
-data.xp+=100;
-data.buildings.push({id,...selected});
-document.getElementById('message').textContent='¡'+selected.name+' construido!';
-selected=null;
-draw();save();
-}
-function collect(){
-let now=Date.now();
-let minutes=Math.floor((now-data.last)/60000);
-if(minutes<1){document.getElementById('message').textContent='La producción se acumula cada minuto.';return}
-let rate=data.buildings.reduce((s,b)=>s+b.rate,0);
-let earned=minutes*rate;
-data.coins+=earned;
-data.last+=minutes*60000;
-document.getElementById('message').textContent='¡Recogiste '+earned+' FUTX virtuales!';
-save();
-}
-function visit(){
-data.coins+=10;
-document.getElementById('message').textContent='¡Gracias por visitar FUTUREX CITY! +10 FUTX virtuales.';
-save();
-}
-draw();update();
-</script>
-<section style="background:#111;color:white;padding:18px;margin:15px;border:1px solid #c9a227;border-radius:14px;text-align:center">
-  <h2 style="color:#e5c04b">🌍 BILLETERA FUTUREX</h2>
-  <p>Prepara tu cuenta para conectar tu billetera.</p>
-  <button onclick="alert('La conexión de billetera estará disponible cuando configuremos el proveedor de pagos.')"
-  style="background:#c9a227;color:#111;padding:12px 20px;border:0;border-radius:8px;font-weight:bold">
-  CONECTAR BILLETERA
-  </button>
-  <p style="font-size:12px;color:#aaa">Conexión en preparación · Sin pagos reales</p>
-</section></body>
-</html>
+(()=>{'use strict';const $=id=>document.getElementById(id);const loading=$('loading');if(!window.THREE){loading.textContent='NO SE PUDO CARGAR EL MOTOR 3D · REVISA TU CONEXIÓN';return;}
+const saved=JSON.parse(localStorage.getItem('fxcity_pro_v1')||'{"credits":1250,"level":1,"mission":0,"owned":[]}');let credits=saved.credits||1250,level=saved.level||1,mission=saved.mission||0,owned=saved.owned||[];function persist(){localStorage.setItem('fxcity_pro_v1',JSON.stringify({credits,level,mission,owned}));$('credits').textContent=credits.toLocaleString('es-CO')+' FC';$('level').textContent=String(level).padStart(2,'0');}persist();
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111f);scene.fog=new THREE.Fog(0x07111f,55,190);const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,500);const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xa8dfff,0x141b30,2));const sun=new THREE.DirectionalLight(0xd9efff,2.2);sun.position.set(45,75,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);const neon=new THREE.PointLight(0x00bfff,2,65);neon.position.set(0,12,0);scene.add(neon);
+const mat=(c,m=.25,r=.55)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});const basic=c=>new THREE.MeshBasicMaterial({color:c});const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(0x101a29,.1,.9));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);const grid=new THREE.GridHelper(400,80,0x087c9b,0x172d43);grid.position.y=.02;scene.add(grid);
+function box(w,h,d,x,y,z,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o;}
+// Urban roads and sidewalks
+for(let n=-3;n<=3;n++){const p=n*28;box(9,.09,390,p,.05,0,mat(0x111722,.1,.8),false);box(390,.09,9,0,.05,p,mat(0x111722,.1,.8),false);for(let k=-180;k<=180;k+=12){box(.13,.025,3,p,.12,k,mat(0x28cce9),false);box(3,.025,.13,k,.12,p,mat(0x28cce9),false);}}
+// Buildings with illuminated windows, varied silhouettes
+const buildings=[];function tower(x,z,w,d,h,i){const body=box(w,h,d,x,h/2,z,mat([0x172b43,0x1b263c,0x102c3b,0x20243b][i%4],.68,.3));buildings.push({x,z,w,d,h});const edge=new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry),new THREE.LineBasicMaterial({color:i%2?0x16dfff:0x667dff,transparent:true,opacity:.55}));edge.position.copy(body.position);scene.add(edge);const windowMat=basic(i%3===0?0x37dfff:0x879dff);for(let y=2.4;y<h-1;y+=3.4){for(let xx=-w/2+1;xx<w/2-.6;xx+=2.1){for(const side of [-1,1]){const win=new THREE.Mesh(new THREE.PlaneGeometry(.85,1.15),windowMat);win.position.set(x+xx,y,z+side*(d/2+.012));if(side>0)win.rotation.y=Math.PI;scene.add(win);}}}const crown=box(w*.75,.28,d*.75,x,h+.15,z,basic(i%2?0x00dfff:0x7788ff),false);}
+let bi=0;for(let x=-84;x<=84;x+=28)for(let z=-84;z<=84;z+=28){if(Math.abs(x)<15&&Math.abs(z)<15)continue;tower(x+(Math.random()-.5)*4,z+(Math.random()-.5)*4,10+Math.random()*4,10+Math.random()*4,18+Math.random()*48,bi++);}
+// Human avatar: layered suit, limbs, helmet/visor
+const player=new THREE.Group();scene.add(player);const suit=mat(0x087fa8,.65,.3),armor=mat(0x17263c,.65,.28),skin=mat(0xc9dce4,.12,.48),glowMat=basic(0x40efff);function limb(parent,geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;}limb(player,new THREE.CapsuleGeometry(.43,.72,5,10),suit,0,1.25,0);limb(player,new THREE.SphereGeometry(.31,20,16),skin,0,2.12,0);limb(player,new THREE.BoxGeometry(.48,.12,.08),glowMat,0,2.15,-.29);limb(player,new THREE.BoxGeometry(.67,.23,.48),armor,0,1.57,0);const arms=[],legs=[];for(const s of [-1,1]){arms.push(limb(player,new THREE.CapsuleGeometry(.13,.52,4,8),suit,s*.55,1.3,0));legs.push(limb(player,new THREE.CapsuleGeometry(.15,.57,4,8),armor,s*.22,.48,0));limb(player,new THREE.BoxGeometry(.3,.14,.5),armor,s*.22,.12,-.08);}player.position.set(0,0,12);const playerLight=new THREE.PointLight(0x00cfff,1.2,7);playerLight.position.set(0,2,0);player.add(playerLight);
+// Vehicle: enter/exit, drive with the same directional controls
+const car=new THREE.Group();scene.add(car);car.position.set(4,0,8);const carBody=limb(car,new THREE.BoxGeometry(2.25,.65,4),mat(0x153b58,.8,.25),0,.75,0);limb(car,new THREE.BoxGeometry(1.65,.7,1.8),mat(0x173c50,.7,.2),0,1.35,-.2);limb(car,new THREE.BoxGeometry(1.55,.35,.08),basic(0x55dfff),0,1.43,-1.12);const wheels=[];for(const x of [-1.05,1.05])for(const z of [-1.25,1.25]){const wh=limb(car,new THREE.CylinderGeometry(.38,.38,.22,16),mat(0x080d15,.1,.8),x,.4,z);wh.rotation.z=Math.PI/2;wheels.push(wh);}car.visible=true;let inCar=false,carSpeed=0;
+// Mission portal and interactable property kiosk
+const portal=new THREE.Group();portal.position.set(0,0,-34);scene.add(portal);const ring=limb(portal,new THREE.TorusGeometry(2.4,.14,12,48),basic(0x00eaff),0,2.7,0);const ring2=limb(portal,new THREE.TorusGeometry(3.1,.055,8,48),basic(0x7186ff),0,2.7,0);const beam=limb(portal,new THREE.CylinderGeometry(.18,1.15,5.2,24,1,true),new THREE.MeshBasicMaterial({color:0x00bfff,transparent:true,opacity:.16,side:THREE.DoubleSide}),0,2.6,0);
+const kiosk=new THREE.Group();kiosk.position.set(18,0,-7);scene.add(kiosk);limb(kiosk,new THREE.BoxGeometry(2.2,2.8,1.2),mat(0x173b50,.6,.3),0,1.4,0);limb(kiosk,new THREE.PlaneGeometry(1.55,1.1),basic(0x00dfff),0,1.8,-.62);
+// Input controls
+const keys={forward:false,back:false,left:false,right:false};const map={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};addEventListener('keydown',e=>{if(map[e.code])keys[map[e.code]]=true;if(e.code==='Space')jump();if(e.code==='KeyE')toggleVehicle();});addEventListener('keyup',e=>{if(map[e.code])keys[map[e.code]]=false;});document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});let yaw=0,pitch=.18,drag=false,lx=0,ly=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-lx)*.006;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-ly)*.003,-.05,.65);lx=e.clientX;ly=e.clientY;});let vy=0,walkTime=0;
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.opacity=0,2200);}function jump(){if(!inCar&&player.position.y<=.02)vy=.22;}function toggleVehicle(){if(!inCar&&player.position.distanceTo(car.position)<4){inCar=true;player.visible=false;carSpeed=0;$('mode').textContent='CONDUCCIÓN · VEHÍCULO';toast('Vehículo activado · usa los controles para conducir');}else if(inCar){inCar=false;player.visible=true;player.position.copy(car.position);player.position.x+=2.5;player.position.y=0;$('mode').textContent='A PIE · EXPLORACIÓN';toast('Has salido del vehículo');}else toast('Acércate al vehículo para entrar');}
+$('jump').onclick=jump;$('enter').onclick=toggleVehicle;$('use').onclick=()=>{const actor=inCar?car:player;const d=actor.position.distanceTo(portal.position);const kd=actor.position.distanceTo(kiosk.position);if(d<6){if(mission===0){mission=1;credits+=250;level=2;$('missionTitle').textContent='OBJETIVO · DISTRITO DESBLOQUEADO';$('missionText').textContent='Primera misión completada. Explora el distrito y visita el terminal.';toast('Misión completada · +250 FC (demostración)');}else toast('Portal de energía: nuevas misiones próximamente');persist();}else if(kd<5){if(owned.includes('loft'))toast('Ya tienes el Loft Neon');else if(credits>=800){credits-=800;owned.push('loft');toast('Loft Neon adquirido (guardado local)');persist();}else toast('Necesitas 800 FC para adquirir el Loft Neon');}else toast('No hay nada interactivo cerca. Busca el portal azul o el terminal.');};
+$('menuBtn').onclick=()=>$('menu').style.display='grid';$('resume').onclick=()=>$('menu').style.display='none';$('reset').onclick=()=>{localStorage.removeItem('fxcity_pro_v1');location.reload();};
+// minimap
+const mc=$('mapCanvas').getContext('2d');function drawMap(){mc.clearRect(0,0,208,208);mc.fillStyle='#071827';mc.fillRect(0,0,208,208);mc.strokeStyle='#1d5267';mc.lineWidth=5;for(let i=0;i<208;i+=28){mc.beginPath();mc.moveTo(i,0);mc.lineTo(i,208);mc.stroke();mc.beginPath();mc.moveTo(0,i);mc.lineTo(208,i);mc.stroke();}const p=inCar?car.position:player.position;mc.fillStyle='#53efff';mc.beginPath();mc.arc(104+p.x*1.05,104+p.z*1.05,5,0,Math.PI*2);mc.fill();mc.fillStyle='#ffda72';mc.beginPath();mc.arc(104,104-34*1.05,4,0,Math.PI*2);mc.fill();}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),actor=inCar?car:player;let f=(keys.forward?1:0)-(keys.back?1:0),s=(keys.right?1:0)-(keys.left?1:0);if(inCar){carSpeed+=(f*18*dt);carSpeed*=Math.pow(.94,dt*60);carSpeed=THREE.MathUtils.clamp(carSpeed,-8,20);if(Math.abs(carSpeed)>.3)car.rotation.y+=s*dt*Math.sign(carSpeed)*1.8;car.position.x+=Math.sin(car.rotation.y)*carSpeed*dt;car.position.z+=Math.cos(car.rotation.y)*carSpeed*dt;for(const w of wheels)w.rotation.x+=carSpeed*dt*2;}else{const len=Math.hypot(f,s)||1;f/=len;s/=len;const speed=5.5*dt;const dx=Math.sin(yaw)*f+Math.cos(yaw)*s,dz=Math.cos(yaw)*f-Math.sin(yaw)*s;player.position.x+=dx*speed;player.position.z+=dz*speed;if(f||s){player.rotation.y=Math.atan2(dx,dz);walkTime+=dt*9;legs[0].rotation.x=Math.sin(walkTime)*.55;legs[1].rotation.x=-Math.sin(walkTime)*.55;arms[0].rotation.x=-Math.sin(walkTime)*.35;arms[1].rotation.x=Math.sin(walkTime)*.35;}else{legs.forEach(l=>l.rotation.x=0);arms.forEach(a=>a.rotation.x=0);}vy-=.65*dt;player.position.y=Math.max(0,player.position.y+vy);if(player.position.y===0)vy=0;}actor.position.x=THREE.MathUtils.clamp(actor.position.x,-105,105);actor.position.z=THREE.MathUtils.clamp(actor.position.z,-105,105);const target=new THREE.Vector3(actor.position.x-Math.sin(yaw)*10,actor.position.y+4.5+pitch*4,actor.position.z-Math.cos(yaw)*10);camera.position.lerp(target,.12);camera.lookAt(actor.position.x,actor.position.y+1.25,actor.position.z);ring.rotation.z+=dt*.65;ring2.rotation.z-=dt*.4;portal.position.y=Math.sin(clock.elapsedTime*1.5)*.12;drawMap();renderer.render(scene,camera);}addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));});if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}loading.style.display='none';animate();
+})();
+</script></body></html>
